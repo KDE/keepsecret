@@ -14,19 +14,24 @@ Kirigami.ScrollablePage {
 
     title: QQC.ApplicationWindow.window.pageStack.wideMode ? "" : App.secretItem.label
 
-    actions: [
+    readonly property bool itemOpen: App.stateTracker.status & StateTracker.ItemReady
+
+        actions: [
         Kirigami.Action {
             text: i18nc("@action:button Save changes made to this secret", "Save")
             icon.name: "document-save"
             displayHint: Kirigami.DisplayHint.KeepVisible
-            enabled: App.stateTracker.status & StateTracker.ItemNeedsSave
+            visible: page.itemOpen
+            enabled: page.itemOpen && (App.stateTracker.status & StateTracker.ItemNeedsSave)
             AC.ActionCollection.collection: "org.kde.keepsecret.item"
             AC.ActionCollection.action: "save"
             onTriggered: App.secretItem.save()
-        },Kirigami.Action {
+        },
+        Kirigami.Action {
             text: i18nc("@action:button Revert changes made to this secret", "Revert")
             icon.name: "document-revert-symbolic"
-            enabled: App.stateTracker.status & StateTracker.ItemNeedsSave
+            visible: page.itemOpen
+            enabled: page.itemOpen && (App.stateTracker.status & StateTracker.ItemNeedsSave)
             AC.ActionCollection.collection: "org.kde.keepsecret.item"
             AC.ActionCollection.action: "revert"
             onTriggered: App.secretItem.revert()
@@ -35,7 +40,8 @@ Kirigami.ScrollablePage {
             text: i18nc("@action:button", "Copy Password")
             icon.name: "password-copy-symbolic"
             displayHint: Kirigami.DisplayHint.KeepVisible
-            enabled: App.secretItem.secretValue.length > 0
+            visible: page.itemOpen
+            enabled: page.itemOpen && App.secretItem.secretValue.length > 0
             AC.ActionCollection.collection: "org.kde.keepsecret.item"
             AC.ActionCollection.action: "copy-password"
             onTriggered: App.secretItem.copySecret()
@@ -44,19 +50,20 @@ Kirigami.ScrollablePage {
             text: i18nc("@action:button Close the entry detail panel", "Close")
             icon.name: "view-right-close-symbolic"
             displayHint: Kirigami.DisplayHint.AlwaysHide
-            visible: page.Kirigami.ColumnView.index >= 0 && 
+            visible: page.itemOpen && page.Kirigami.ColumnView.index >= 0 &&
             page.Kirigami.ColumnView.view.columnResizeMode !== Kirigami.ColumnView.SingleColumn
             onTriggered: App.secretItem.close()
         },
         Kirigami.Action {
             separator: true
-            visible: page.Kirigami.ColumnView.index >= 0 && 
+            visible: page.itemOpen && page.Kirigami.ColumnView.index >= 0 &&
             page.Kirigami.ColumnView.view.columnResizeMode !== Kirigami.ColumnView.SingleColumn
         },
         Kirigami.Action {
             text: i18nc("@action:button Delete this secret", "Delete Secret")
             icon.name: "delete-symbolic"
             displayHint: Kirigami.DisplayHint.AlwaysHide
+            visible: page.itemOpen
             AC.ActionCollection.collection: "org.kde.keepsecret.item"
             AC.ActionCollection.action: "delete"
             onTriggered: {
@@ -73,6 +80,7 @@ Kirigami.ScrollablePage {
 
     Connections {
         target: App.secretItem
+        enabled: page.itemOpen
         function onItemLoaded() {
             passwordField.showPassword = false;
             showBinaryCheck.checked = false;
@@ -81,8 +89,25 @@ Kirigami.ScrollablePage {
                 page.Kirigami.ColumnView.view.currentIndex = page.Kirigami.ColumnView.index
             }
         }
+        function onClipboardWillClear(secondsRemaining) {
+            clipboardMessage.clipboardSecondsRemaining = secondsRemaining
+            clipboardMessage.visible = true
+        }
+        function onClipboardCleared() {
+            clipboardMessage.visible = false
+        }
     }
+
+    Kirigami.PlaceholderMessage {
+        anchors.centerIn: parent
+        width: parent.width - Kirigami.Units.gridUnit * 4
+        visible: !page.itemOpen
+        icon.name: "dialog-password-symbolic"
+        text: i18nc("@info:placeholder", "Select a secret to view its details here")
+    }
+
     ColumnLayout {
+        visible: page.itemOpen
         spacing: Kirigami.Units.gridUnit
 
         Kirigami.InlineMessage {
@@ -91,27 +116,8 @@ Kirigami.ScrollablePage {
             visible: false
             showCloseButton: true
             text: i18ncp("@info clipboard auto-clear countdown", "Password copied. Clipboard will be cleared in %1 second.", "Password copied. Clipboard will be cleared in %1 seconds.", clipboardSecondsRemaining)
-        
-            property int clipboardSecondsRemaining: 0
-        }
 
-        Connections {
-            target: App.secretItem
-            function onItemLoaded() {
-                passwordField.showPassword = false;
-                showBinaryCheck.checked = false;
-                mapField.showSecret = false;
-                if (page.Kirigami.ColumnView.view.columnResizeMode === Kirigami.ColumnView.SingleColumn) {
-                    page.Kirigami.ColumnView.view.currentIndex = page.Kirigami.ColumnView.index
-                }
-            }
-            function onClipboardWillClear(secondsRemaining) {
-                clipboardMessage.clipboardSecondsRemaining = secondsRemaining
-                clipboardMessage.visible = true
-            }
-            function onClipboardCleared() {
-                clipboardMessage.visible = false
-            }
+            property int clipboardSecondsRemaining: 0
         }
 
         FormCard.FormCard {

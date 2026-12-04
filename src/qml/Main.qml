@@ -34,6 +34,8 @@ Kirigami.ApplicationWindow {
     readonly property int walletCount: App.collectionsModel.count
     readonly property bool shouldHideSidebar: walletCount <= 1
     readonly property bool itemOpen: App.stateTracker.status & StateTracker.ItemReady
+    readonly property bool canShowEntryPanel: root.width >= Kirigami.Units.gridUnit * (shouldHideSidebar ? 40 : 60)
+
     property list<Item> desiredPages: []
     onDesiredPagesChanged: {
         for (let p of pageStack.items) {
@@ -51,35 +53,23 @@ Kirigami.ApplicationWindow {
         id: layoutStateMachine
         states: [
             State {
-                name: "multiWalletWithEntry"
-                when: !shouldHideSidebar && itemOpen && collectionListLoader.item !== null
-                PropertyChanges {
-                    target: root
-                    desiredPages: [collectionListLoader.item, collectionContentsPage, entryPage]
-                }
-            },
-            State {
                 name: "multiWallet"
-                when: !shouldHideSidebar && !itemOpen && collectionListLoader.item !== null
+                when: !shouldHideSidebar && collectionListLoader.item !== null
                 PropertyChanges {
                     target: root
-                    desiredPages: [collectionListLoader.item, collectionContentsPage]
-                }
-            },
-            State {
-                name: "singleWalletWithEntry"
-                when: shouldHideSidebar && itemOpen
-                PropertyChanges {
-                    target: root
-                    desiredPages: [collectionContentsPage, entryPage]
+                    desiredPages: (itemOpen || canShowEntryPanel)
+                        ? [collectionListLoader.item, collectionContentsPage, entryPage]
+                        : [collectionListLoader.item, collectionContentsPage]
                 }
             },
             State {
                 name: "singleWallet"
-                when: shouldHideSidebar && !itemOpen
+                when: shouldHideSidebar
                 PropertyChanges {
                     target: root
-                    desiredPages: [collectionContentsPage]
+                    desiredPages: (itemOpen || canShowEntryPanel)
+                        ? [collectionContentsPage, entryPage]
+                        : [collectionContentsPage]
                 }
             }
         ]
@@ -371,7 +361,7 @@ Kirigami.ApplicationWindow {
             let sidebarW = (!shouldHideSidebar && collectionListLoader.item && collectionListLoader.item.width > 0) 
             ? collectionListLoader.item.width 
             : (!shouldHideSidebar ? minimumSidebarWidth : 0)
-            let entryW = itemOpen ? entryPage.Kirigami.ColumnView.preferredWidth : 0
+            let entryW = (itemOpen || canShowEntryPanel) ? entryPage.Kirigami.ColumnView.preferredWidth : 0
             return sidebarW + entryW
         }
     }
