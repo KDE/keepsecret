@@ -1,0 +1,145 @@
+<?xml version="1.0" ?>
+<!--
+SPDX-FileCopyrightText: 2026 Roshani Kumari <roshnikumariii098@gmail.com>
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+<!DOCTYPE book PUBLIC "-//KDE//DTD DocBook XML V4.5-Based Variant V1.1//EN" "dtd/kdedbx45.dtd" [
+    <!ENTITY keepsecret "<application
+>KeepSecret</application
+>">
+    <!ENTITY % addindex "IGNORE">
+    <!ENTITY % Turkish "INCLUDE">
+    <!ENTITY Roshani.Kumari "<personname
+><firstname
+>Roshani</firstname
+><surname
+>Kumari</surname
+></personname
+>">
+    <!ENTITY Roshani.Kumari.mail "<email
+>roshnikumariii098@gmail.com</email
+>">
+]>
+<book id="keepsecret" lang="&language;">
+<bookinfo>
+<title
+>&keepsecret; El Kitabı</title>
+<authorgroup>
+<author
+>&Roshani.Kumari; &Roshani.Kumari.mail;</author>
+</authorgroup>
+<copyright>
+<year
+>2026</year>
+<holder
+>Roshani Kumari</holder>
+</copyright>
+<legalnotice
+>&CCBYSA4Notice;</legalnotice>
+<date
+>2026‒07‒06</date>
+<releaseinfo
+>KeepSecret 0.1</releaseinfo>
+<abstract>
+<para
+>KeepSecret, gizleri freedesktop Gizli Hizmet API’sini kullanarak güvenli bir biçimde depolayan bir KDE parola yöneticisidir. </para>
+</abstract>
+<keywordset>
+<keyword
+>KDE</keyword>
+<keyword
+>kdeutils</keyword>
+<keyword
+>parola</keyword>
+<keyword
+>gizler</keyword>
+<keyword
+>KeepSecret</keyword>
+</keywordset>
+</bookinfo>
+
+<chapter id="introduction">
+<title
+>Giriş</title>
+<para
+>&keepsecret;, freedesktop Secret Service API’sini kullanarak gizleri güvenli bir biçimde depolayan ve yöneten bir KDE parola yöneticisidir. Parolaları, anahtarları ve diğer hassas bilgileri şifreli cüzdanlarda depolamanızı sağlar. </para>
+<para
+>&keepsecret;, web tarayıcıları ve geliştirme araçları gibi Gizli Hizmet API’sini kullanan diğer uygulamalarla birlikte çalışır ve depolanan tüm kimlik bilgilerinizi yönetmek için tek bir yer sunar. </para>
+</chapter>
+
+<chapter id="using-keepsecret">
+<title
+>KeepSecret Kullanımı</title>
+
+<sect1 id="wallets">
+<title
+>Cüzdanlar</title>
+<para
+>Cüzdan, bir gizler koleksiyonudur. &keepsecret;, cüzdanlarınızı sol kenar çubuğunda görüntüler. İçeriğini görüntülemek için bir cüzdana tıklayın. </para>
+<para
+>Yeni bir cüzdan oluşturmak için menüyü açın ve <guimenuitem
+>Yeni Cüzdan</guimenuitem
+> ögesini seçin. Bir cüzdanı silmek için cüzdan eylem menüsünü açın ve <guimenuitem
+>Cüzdanı Sil</guimenuitem
+> ögesini seçin. </para>
+</sect1>
+
+<sect1 id="entries">
+<title
+>Girdileri Yönetme</title>
+<para
+>Her cüzdan, gizli girdilerin bir listesini içerir. Ayrıntılarını sağ panelde görüntülemek için bir girdiye tıklayın. </para>
+<para
+>Yeni bir girdi oluşturmak için araç çubuğundaki <guibutton
+>Yeni Girdi</guibutton
+> düğmesine tıklayın. Etiket, parola, kullanıcı ve sunucu alanlarını doldurun. Kendiliğinden güçlü bir rastgele parola üretmek için <guibutton
+>Üret</guibutton
+> düğmesine tıklayabilirsiniz. </para>
+<para
+>Bir parolayı panoya kopyalamak için <guibutton
+>Parolayı Kopyala</guibutton
+> düğmesine tıklayın. Parola, 30 saniye sonra panodan kendiliğinden silinir. </para>
+</sect1>
+
+<sect1 id="import-export">
+<title
+>İçe ve Dışa Aktarma</title>
+<para
+>&keepsecret;, cüzdanınızı yedekleme veya aktarma amacıyla bir <filename
+>.keepsecret</filename
+> dosyasına dışa aktarabilir. Dışa aktarmak için cüzdan eylem menüsünü açın ve <guimenuitem
+>Dışa Aktar…</guimenuitem
+> ögesini seçin. </para>
+<para
+>Gizleri içe aktarmak için cüzdan eylem menüsünden <guimenuitem
+>İçe Aktar…</guimenuitem
+> ögesini seçin. Hem <filename
+>.keepsecret</filename
+> dosyalarını hem de eski KWallet XML dosyalarını içe aktarabilirsiniz. </para>
+</sect1>
+
+<sect1 id="locking">
+<title
+>Kilitleme ve Kilidi Açma</title>
+<para
+>İçeriğini korumak için bir cüzdanı kilitleyebilirsiniz. Geçerli cüzdanı kilitlemek için araç çubuğundaki <guibutton
+>Kilitle</guibutton
+> düğmesine tıklayın. Kilidini açmak için <guibutton
+>Kilidi Aç</guibutton
+> düğmesine tıklayın. </para>
+</sect1>
+
+</chapter>
+
+<chapter id="credits">
+<title
+>Emeği Geçenler ve Lisans</title>
+<para
+>&keepsecret;, KDE topluluğundan katkıcılar tarafından geliştirilmektedir. </para>
+<para
+>Belgelendirme telif hakkı &copy; 2026 &Roshani.Kumari; &Roshani.Kumari.mail;</para
+>&underCCBYSA4; &underGPL; </chapter>
+
+&documentation.index;
+
+</book>
